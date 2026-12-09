@@ -1,0 +1,342 @@
+[
+  {
+    "id": "A",
+    "source": "Carcassonne 1r0c R0+M.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Carcassonne_1r0c_R0%2BM.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_1r0c_R0%2BM.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_1r0c_R0+M.svg",
+    "sha256": "ab235756497f5df29464c9854d9c4ae4b315cdc7ed0913476ea0be4c4c0d7d7c"
+  },
+  {
+    "id": "B",
+    "source": "Carcassonne 0r0c R0+M.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Carcassonne_0r0c_R0%2BM.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r0c_R0%2BM.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r0c_R0+M.svg",
+    "sha256": "26735562d23db15b13e99a8600a3f63b392556c8ef4a0303febb48ef6eb238b0"
+  },
+  {
+    "id": "C",
+    "source": "Carcassonne 0r4c R0+C.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Carcassonne_0r4c_R0%2BC.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r4c_R0%2BC.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r4c_R0+C.svg",
+    "sha256": "4a67f1e3ef8eae054a60498de21d57c4437e14f968b505636d1ac74929ad4d83"
+  },
+  {
+    "id": "D",
+    "source": "Carcassonne 2r1c R0 (A).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Carcassonne_2r1c_R0_%28A%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_2r1c_R0_%28A%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_2r1c_R0_(A).svg",
+    "sha256": "22e58731074a2be9356ae509fa2aaf8d139b4fc2196dcdae75545c6a25427de4"
+  },
+  {
+    "id": "E",
+    "source": "Carcassonne 0r1c R0.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Carcassonne_0r1c_R0.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r1c_R0.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r1c_R0.svg",
+    "sha256": "2e5112d167aef3a492a9371e881785cf507c1ee0cb934d66166bc9f249400956"
+  },
+  {
+    "id": "F",
+    "source": "Carcassonne 0r2c R0 (C)+C.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Carcassonne_0r2c_R0_%28C%29%2BC.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r2c_R0_%28C%29%2BC.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r2c_R0_(C)+C.svg",
+    "sha256": "719ac5b581efbef2a226d33b8f36cd473af1615a5acb66157a6410c1089b4815"
+  },
+  {
+    "id": "G",
+    "source": "Carcassonne 0r2c R0 (C).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Carcassonne_0r2c_R0_%28C%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r2c_R0_%28C%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r2c_R0_(C).svg",
+    "sha256": "268819098f1cd9eb223aaa8b28739d4729f6b1e196a18f0795930583398e4e00"
+  },
+  {
+    "id": "H",
+    "source": "Carcassonne 0r2c R0 (A).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Carcassonne_0r2c_R0_%28A%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r2c_R0_%28A%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r2c_R0_(A).svg",
+    "sha256": "e9b73e5a34ea6af349126e60ecc4f88defc62cb77b05b7895264ee37cd678bdc"
+  },
+  {
+    "id": "I",
+    "source": "Carcassonne 0r2c R0 (B).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Carcassonne_0r2c_R0_%28B%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r2c_R0_%28B%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r2c_R0_(B).svg",
+    "sha256": "a316dac2378652aa1bf05fc3fd26b1b149931d501fb6a0eab673b1011075be61"
+  },
+  {
+    "id": "J",
+    "source": "Carcassonne 2r1c R0 (B).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Carcassonne_2r1c_R0_%28B%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_2r1c_R0_%28B%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_2r1c_R0_(B).svg",
+    "sha256": "13ae45304d75f34bc4c47e7f36cd0183dbe01635ec629473ffd55e1917f60837"
+  },
+  {
+    "id": "K",
+    "source": "Carcassonne 2r1c R0 (C).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Carcassonne_2r1c_R0_%28C%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_2r1c_R0_%28C%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_2r1c_R0_(C).svg",
+    "sha256": "8c326ea03ddb996b6cd24b3b5024dfaf65cfe94b4205e5323e1c3c6e793c6168"
+  },
+  {
+    "id": "L",
+    "source": "Carcassonne 3r1c R0+V.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Carcassonne_3r1c_R0%2BV.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_3r1c_R0%2BV.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_3r1c_R0+V.svg",
+    "sha256": "7701b11fd1ca14a5ae27ed23b10582c9d97e85fcf88a5c478db07fb9d1d0d996"
+  },
+  {
+    "id": "M",
+    "source": "Carcassonne 0r2c R0 (D)+C.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Carcassonne_0r2c_R0_%28D%29%2BC.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r2c_R0_%28D%29%2BC.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r2c_R0_(D)+C.svg",
+    "sha256": "574dd2aea27fe2ba34dbdbfcc7f8c5c7d925af823f75e00903fec88fc0d3f1bf"
+  },
+  {
+    "id": "N",
+    "source": "Carcassonne 0r2c R0 (D).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Carcassonne_0r2c_R0_%28D%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r2c_R0_%28D%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r2c_R0_(D).svg",
+    "sha256": "85a88d4f32a813caa854a69bcd70377f2c855c82d5b0ef98f0945e23e581dddd"
+  },
+  {
+    "id": "O",
+    "source": "Carcassonne 2r2c R0+C.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Carcassonne_2r2c_R0%2BC.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_2r2c_R0%2BC.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_2r2c_R0+C.svg",
+    "sha256": "966bf141785c5fc74772caac8656823748a953cd59e1bb63265f1688eb43f681"
+  },
+  {
+    "id": "P",
+    "source": "Carcassonne 2r2c R0.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Carcassonne_2r2c_R0.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_2r2c_R0.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_2r2c_R0.svg",
+    "sha256": "082683c8931ba435cc531e709052ffbd2d06248e572d184f67d0bff9149b56dc"
+  },
+  {
+    "id": "Q",
+    "source": "Carcassonne 0r3c R0+C.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Carcassonne_0r3c_R0%2BC.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r3c_R0%2BC.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r3c_R0+C.svg",
+    "sha256": "36c2f118d93e70e1d5d7a476579a5117de6f97bcd2789067bda87166ba7015c9"
+  },
+  {
+    "id": "R",
+    "source": "Carcassonne 0r3c R0.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Carcassonne_0r3c_R0.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r3c_R0.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r3c_R0.svg",
+    "sha256": "c104c238904afc0c38afcbb2960a3f848a511eec162d2ec081d5ae35ce156b63"
+  },
+  {
+    "id": "S",
+    "source": "Carcassonne 1r3c R0+C.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Carcassonne_1r3c_R0%2BC.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_1r3c_R0%2BC.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_1r3c_R0+C.svg",
+    "sha256": "5307c5841f48ee9e394159b92d72726b003d09ebe56ab39e8c9aeaaba5c974ba"
+  },
+  {
+    "id": "T",
+    "source": "Carcassonne 1r3c R0.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Carcassonne_1r3c_R0.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_1r3c_R0.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_1r3c_R0.svg",
+    "sha256": "be8d1fc7f1140bbb479cfc6d6c14942992dd368aa8c62bf56f63443663724e6c"
+  },
+  {
+    "id": "U",
+    "source": "Carcassonne 2r0c R0 (A).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Carcassonne_2r0c_R0_%28A%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_2r0c_R0_%28A%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_2r0c_R0_(A).svg",
+    "sha256": "d69a30d418204195afae55fab13edaa6328b1305f0cc8134e5965018dda4fffc"
+  },
+  {
+    "id": "V",
+    "source": "Carcassonne 2r0c R0 (B).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Carcassonne_2r0c_R0_%28B%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_2r0c_R0_%28B%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_2r0c_R0_(B).svg",
+    "sha256": "9a1d34ac423e755f15c86eef63d98ef4e05590a72f8e63b4163622e996ba315b"
+  },
+  {
+    "id": "W",
+    "source": "Carcassonne 3r0c R0+V.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Carcassonne_3r0c_R0%2BV.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_3r0c_R0%2BV.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_3r0c_R0+V.svg",
+    "sha256": "745bfa8a343ea7bb94f1b0c529ec4f941688ca9ab052e2b59429a64f097ec515"
+  },
+  {
+    "id": "X",
+    "source": "Carcassonne 4r0c R0+V.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Carcassonne_4r0c_R0%2BV.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_4r0c_R0%2BV.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_4r0c_R0+V.svg",
+    "sha256": "c93f67d1d7beddbfd6df4c6297c68d061fa45e29f798f820ecb1eb7985502bd6"
+  },
+  {
+    "id": "river-source",
+    "source": "Carcassonne 0r0c R1.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Carcassonne_0r0c_R1.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r0c_R1.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r0c_R1.svg",
+    "sha256": "fd35351b985100ce39a47515b7fdaf40890e1510c436c6f038fce5d833fc4c05"
+  },
+  {
+    "id": "river-lake",
+    "source": "Carcassonne 0r0c R1.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Carcassonne_0r0c_R1.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r0c_R1.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r0c_R1.svg",
+    "sha256": "fd35351b985100ce39a47515b7fdaf40890e1510c436c6f038fce5d833fc4c05"
+  },
+  {
+    "id": "river-straight",
+    "source": "Carcassonne 0r0c R2 (A).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Carcassonne_0r0c_R2_%28A%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r0c_R2_%28A%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r0c_R2_(A).svg",
+    "sha256": "6a6a3ea5c3845ad76a42c05aefecdf8782c4d4a6f0c2987a6d59a76a8b0af8b7"
+  },
+  {
+    "id": "river-bend",
+    "source": "Carcassonne 0r0c R2 (B).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Carcassonne_0r0c_R2_%28B%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r0c_R2_%28B%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r0c_R2_(B).svg",
+    "sha256": "d0251ec5a36857694a6a9cd7f36a3b374907a961fc4068f87fd493fb5eb2e826"
+  },
+  {
+    "id": "river-monastery",
+    "source": "Carcassonne 1r0c R2+M.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Carcassonne_1r0c_R2%2BM.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_1r0c_R2%2BM.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_1r0c_R2+M.svg",
+    "sha256": "bb213667fd7aa06845e58ce4c03549a65f16d43860e55d8b8eb8f9b7cb2741c3"
+  },
+  {
+    "id": "river-city-road",
+    "source": "Carcassonne 1r1c R2.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Carcassonne_1r1c_R2.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_1r1c_R2.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_1r1c_R2.svg",
+    "sha256": "12ecf342356ddfee35b7ece15288579a7ef30a3144691f6ddedf68f28f6fd819"
+  },
+  {
+    "id": "river-cities",
+    "source": "Carcassonne 0r2c R2 (A).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Carcassonne_0r2c_R2_%28A%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r2c_R2_%28A%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r2c_R2_(A).svg",
+    "sha256": "96f5802c3a82050e64f47569f7fcc86994f24cb0328e161a519d5a636511af83"
+  },
+  {
+    "id": "river-city-bend",
+    "source": "Carcassonne 0r2c R2 (B).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Carcassonne_0r2c_R2_%28B%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_0r2c_R2_%28B%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_0r2c_R2_(B).svg",
+    "sha256": "c826edf52d6b21f21bc9ef973e91808785cbe033347ef741234cbac1f51328b9"
+  },
+  {
+    "id": "river-bridge",
+    "source": "Carcassonne 2r0c R2 (A).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Carcassonne_2r0c_R2_%28A%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_2r0c_R2_%28A%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_2r0c_R2_(A).svg",
+    "sha256": "6a2cd82d5dfa2f9cf84cf407df4e5cf03503ab2f10df3a593427ee163a3790d2"
+  },
+  {
+    "id": "river-road-bend",
+    "source": "Carcassonne 2r0c R2 (B).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Carcassonne_2r0c_R2_%28B%29.svg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carcassonne_2r0c_R2_%28B%29.svg",
+    "author": "Mliu92",
+    "license": "CC BY-SA 4.0",
+    "localPath": "assets/tiles/Carcassonne_2r0c_R2_(B).svg",
+    "sha256": "f5ef4c18ad890908b73effa13d0c731f45c187e54c38497ee0bafd611b73a889"
+  }
+]

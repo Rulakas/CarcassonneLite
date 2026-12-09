@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡卡颂lite</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript>请启用 JavaScript。</noscript>
+<section id="setup">
+  <fieldset><legend>新游戏</legend>
+    <div class="form-grid">
+      <label for="nickname">昵称</label><input id="nickname" maxlength="40" value="玩家 1" autocomplete="nickname">
+      <label for="localCount">本地玩家</label><select id="localCount"></select>
+      <label for="remoteCount">远程玩家</label><select id="remoteCount"></select>
+      <label for="botCount">电脑玩家</label><select id="botCount"></select>
+      <span>扩展</span><label><input type="checkbox" id="river" checked> 河流 I（12 块）</label>
+    </div>
+    <p id="modeInfo"></p><button id="newGame">开始游戏</button>
+  </fieldset>
+  <fieldset><legend>加入游戏</legend>
+    <div class="form-grid"><label for="code">邀请链接 / 代码</label><input id="code" maxlength="32768" autocomplete="off" spellcheck="false" placeholder="粘贴邀请链接或代码"></div>
+    <div class="toolbar"><button id="join">加入房间</button><button id="rejoin" hidden>重新连接</button><button id="recoverHost" hidden>恢复房主房间</button></div>
+    <p class="small">本地无需联网；默认联机使用 EMQX Serverless；可在设置中切换。房主应保持页面在前台。邀请代码仅分享给可信朋友。</p>
+  </fieldset>
+  <fieldset><legend>其他</legend><div class="toolbar">
+    <button id="openTutorial">新手教学</button><button id="resume">继续本地存档</button>
+    <button id="importScenario">导入公开残局</button><input id="scenarioFile" type="file" accept=".json,application/json" hidden>
+    <button id="openSettings">设置</button></div>
+  </fieldset>
+</section>
+<section id="lobby" hidden><fieldset><legend>联机房间</legend>
+  <p id="roominfo"></p><div class="toolbar"><button id="copyRoom">复制邀请链接</button><button id="copyCode">复制邀请代码</button><button id="startRoom">开始游戏</button><button id="leaveRoom">退出房间</button></div>
+  <ul id="members"></ul><fieldset id="manualPanel" hidden><legend>局域网手动连接</legend><p id="manualHelp" class="small"></p><div class="toolbar"><button id="manualCopy">复制当前连接码</button><button id="manualPaste">粘贴对方连接码</button></div></fieldset>
+</fieldset></section>
+<section id="tutorialMenu" hidden><fieldset><legend>新手教学</legend><p>选择任意课程，使用真实规则练习。教学不覆盖本地存档。</p><div id="courses"></div><button id="closeTutorial">返回主菜单</button></fieldset></section>
+<section id="settings" hidden><fieldset><legend>设置</legend>
+  <details open><summary>棋盘与显示</summary><div class="form-grid"><label for="defaultZoom">默认地块尺寸</label><input id="defaultZoom" type="number" min="24" max="170" value="68"><span>视角</span><label><input id="autoCenter" type="checkbox"> 每次落子自动定位</label></div></details>
+  <details open><summary>网络与联机</summary>
+    <div class="form-grid network-grid"><label for="networkMethod">联机方式</label><select id="networkMethod"><option value="emqx">EMQX Serverless（默认）</option><option value="goeasy">GoEasy</option><option value="peerjs">PeerJS</option><option value="lan">局域网手动直连</option><option value="custom">其他自定义方案</option></select></div>
+    <div id="emqxSettings"><p class="small">在 <a href="https://www.emqx.com/zh/cloud/serverless-mqtt" target="_blank" rel="noopener noreferrer">EMQX Cloud</a> 创建自己的 Serverless 实例并配置客户端认证。无需自建服务器；只使用客户端账号，不使用管理密钥。</p>
+    <div class="form-grid network-grid"><label for="emqxUrl">WSS 地址</label><input id="emqxUrl" placeholder="wss://实例地址:8084/mqtt"><label for="emqxUser">用户名</label><input id="emqxUser" autocomplete="off"><label for="emqxPass">密码</label><input id="emqxPass" type="password" autocomplete="off"></div></div>
+    <div id="goeasySettings" hidden><p class="small">在 <a href="https://www.goeasy.io/" target="_blank" rel="noopener noreferrer">GoEasy</a> 创建应用，使用 PubSub Common Key。</p><div class="form-grid network-grid"><label for="goeasyHost">节点</label><select id="goeasyHost"><option value="hangzhou.goeasy.io">杭州</option><option value="singapore.goeasy.io">新加坡</option></select><label for="goeasyKey">Common Key</label><input id="goeasyKey" type="password" autocomplete="off"></div></div>
+    <div id="peerjsSettings" hidden><p class="small">留空使用公共信令。可以指定自建信令和 ICE 服务。</p><div class="form-grid network-grid"><label for="signalHost">信令主机</label><input id="signalHost" placeholder="留空使用公共服务"><label for="signalPort">端口</label><input id="signalPort" type="number" min="1" max="65535" value="443"><label for="signalPath">路径</label><input id="signalPath" value="/"><span>传输</span><label><input id="signalSecure" type="checkbox" checked> HTTPS / WSS</label><label for="stun">STUN 地址</label><input id="stun" placeholder="stun:host:port"><label for="turn">TURN 地址</label><input id="turn" placeholder="turn:host:port"><label for="turnUser">TURN 用户名</label><input id="turnUser" autocomplete="off"><label for="turnPass">TURN 凭证</label><input id="turnPass" type="password" autocomplete="off"><span>隐私</span><label><input id="relay" type="checkbox"> 仅 TURN 中继</label></div></div>
+    <div id="lanSettings" hidden><p class="small">同一可互通局域网，使用浏览器 WebRTC 手动交换请求码与应答码，无需信令、STUN 或 TURN。请通过可信聊天工具交换。</p></div>
+    <div id="customSettings" hidden><div class="form-grid network-grid"><label for="customAdapter">适配器 ID</label><input id="customAdapter" placeholder="my-server"><label for="customParams">连接配置 JSON</label><input id="customParams" value="{}"></div><p class="small">须先安装对应适配器。接口详见 docs/TRANSPORT.md。</p></div>
+    <p class="small">邀请链接和代码包含当前房间及连接配置（可能含客户端凭证）。只发给可信好友，不得公开发布。凭证保存在本机设置与相关恢复记录中；请勿使用管理凭证。</p>
+  </details>
+  <details><summary>关于与许可</summary><p>卡卡颂lite · v0.7.0 · 非官方项目</p><p>程序：<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>（署名：Rulakas）</p><p>美术素材：<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>（署名：Mliu92、Rulakas）。地块原始 SVG 未修改；米宝为用户提供轮廓的近似重绘。</p><p><a href="https://commons.wikimedia.org/wiki/Category:SVG_Carcassonne_tiles" target="_blank" rel="noopener noreferrer">原始地块来源</a> · <a href="assets/commons-manifest.json">逐项来源清单</a> · <a href="assets/meeples/README.txt">米宝说明</a></p><p>第三方依赖：<a href="https://github.com/peers/peerjs/blob/v1.5.5/LICENSE" target="_blank" rel="noopener noreferrer">PeerJS 1.5.5（MIT）</a>，、MQTT.js（MIT）、GoEasy SDK（依服务条款使用），仅联机加载。AI 策略 lite0.5。</p></details>
+  <div class="toolbar"><button id="saveSettings">保存设置</button><button id="closeSettings">返回主菜单</button></div>
+</fieldset></section>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="game" hidden>
+  <div class="toolbar"><button id="exitGame">返回主菜单</button>
+  <label>地块尺寸 <input type="range" id="zoom" min="4" max="170" value="68"></label>
+  <button id="center">定位最新地块</button><button id="fit">适应棋盘</button>
+  <button id="exportScenario">导出公开局面</button>
+  <button id="analyzeScenario">AI 分析当前回合</button></div>
+  <div id="botControls" class="toolbar" hidden><button id="pauseBots">暂停</button><button id="stepBot">单步</button><label>回合间隔 <select id="botSpeed"><option value="0">无</option><option value="100" selected>0.1 秒</option><option value="500">0.5 秒</option><option value="1000">1 秒</option><option value="2000">2 秒</option></select></label><button id="retryBot" hidden>重试电脑回合</button></div>
+  <fieldset id="lessonPanel" hidden><legend id="lessonTitle">教学</legend><p id="lessonText"></p><p id="lessonHint" hidden></p><div class="toolbar"><button id="lessonPrev">上一步</button><button id="showHint">显示提示</button><button id="lessonRetry">重试</button><button id="lessonNext">下一步</button></div></fieldset>
+  <table id="scores"><thead><tr><th>玩家</th><th>分数</th><th>剩余米宝</th><th>状态</th></tr></thead><tbody></tbody></table>
+  <p id="turninfo"></p>
+  <div class="game-layout">
+    <aside>
+      <fieldset>
+        <legend>当前地块</legend>
+        <div class="current-grid"><div id="preview" class="preview"></div><div class="current-info">
+        <p id="tileinfo"></p>
+        <button id="left">↶ 旋转</button>
+        <button id="right">旋转 ↷</button>
+        <p id="hint"></p></div></div>
+      </fieldset>
+      <fieldset id="claimPanel" hidden>
+        <legend>放置米宝（可跳过）</legend>
+        <div id="claimOptions"></div>
+        <button id="skip">不放米宝，结束回合</button>
+      </fieldset>
+    </aside>
+    <div class="side-details"><details><summary>游戏记录</summary><ol id="log"></ol></details>
+      <details><summary>简明规则</summary>
+        <p>每回合抽取地块，旋转并与相邻边匹配；只能在本回合新地块上放一个米宝，且相连的整片同类地形不得已有米宝。</p>
+        <p>完成道路每块 1 分；完成城市每块及每盾牌 2 分；修道院四周八格齐全 9 分。多数米宝玩家得分，并列者各得全分。结算后米宝收回。</p>
+        <p>终局未完成城市每块及每盾牌 1 分，道路每块 1 分，修道院自身及周围每块 1 分。农夫只在终局计分，每个相邻的已完成城市 3 分。</p>
+        <p>河流从源头依次延伸，先抽河流牌，湖泊最后，不可连续同向弯折，不可在河流本身放米宝。</p>
+      </details></div>
+    <div id="boardViewport" tabindex="0" aria-label="棋盘，可拖动、滚轮或双指缩放；键盘方向键平移，加减键缩放">
+      <div id="board"></div>
+    </div>
+  </div>
+</section>
+<footer class="credits">CC BY 3.0（署名：Rulakas）；美术素材CC BY-SA 4.0（署名：Mliu92、Rulakas）</footer>
+<script src="js/tiles.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/extensions.js"></script>
+<script src="js/core/geometry.js"></script>
+<script src="js/core/topology.js"></script>
+<script src="js/core/scoring.js"></script>
+<script src="js/core/observation.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/ai-profile.js"></script>
+<script src="js/ai/parameters.js"></script>
+<script src="js/ai/probabilities.js"></script>
+<script src="js/ai/projects.js"></script>
+<script src="js/ai/resources.js"></script>
+<script src="js/ai/ownership.js"></script>
+<script src="js/ai/evaluation.js"></script>
+<script src="js/ai/utility.js"></script>
+<script src="js/ai/candidates.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/ai-search.js"></script>
+<script src="js/scenario.js"></script>
+<script src="js/ai-worker-client.js"></script>
+<script src="js/transport.js"></script>
+<script src="js/transport-lan.js"></script>
+<script src="js/network.js"></script>
+<script src="js/custom-transports.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/session.js"></script>
+<script src="js/tutorial.js"></script>
+<script src="js/tutorials/base.js"></script>
+<script src="js/board-view.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
