@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const base=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(base,'index.html'),'utf8');
+const files=[...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]);
+const context=vm.createContext({console,performance,setTimeout,clearTimeout,setInterval,clearInterval,Date,TextEncoder,TextDecoder});
+function load(ctx,relative){vm.runInContext(fs.readFileSync(path.join(base,relative),'utf8'),ctx,{filename:relative});}
+for(const file of files.filter(f=>!f.endsWith('/app.js')))load(context,file);
+const s=vm.runInContext(`CC.rules.makeGame([{bot:true},{bot:true},{bot:true}],true,CC.ai.randomSeed(11))`,context);
+assert.equal(context.CC.ai.ID,'lite0.5');
+assert.equal(typeof context.CC.Room,'function');
+assert.equal(context.CC.transport.method({}),'peerjs');
+assert(!html.includes('id="difficulty"')&&!html.includes('id="roomDifficulty"'));
+const messages=[],worker=vm.createContext({console,performance,Date});
+worker.self={postMessage:m=>messages.push(m)};
+worker.importScripts=(...names)=>names.forEach(name=>load(worker,'js/'+name));
+load(worker,'js/ai-worker.js');
+worker.self.onmessage({data:{requestId:1,state:context.CC.rules.publicState(s),options:{settings:{samples:3,budgetMs:150}},deadline:Date.now()+150,packs:[]}});
+const done=messages.find(m=>m.kind==='done');
+assert(done,JSON.stringify(messages));assert.equal(done.requestId,1);
+assert.equal(done.move.diagnostics.level,'lite0.5');
+context.CC.rules.applyJoint(s,JSON.parse(JSON.stringify(done.move)));
+assert.equal(s.turn,1);
+worker.self.onmessage({data:{requestId:2,state:context.CC.rules.publicState(s),options:{settings:{samples:0,budgetMs:150}},deadline:Date.now()+150,packs:[]}});
+const second=messages.find(m=>m.kind==='done'&&m.requestId===2);
+assert(second,JSON.stringify(messages));
+context.CC.rules.applyJoint(s,JSON.parse(JSON.stringify(second.move)));
+assert.equal(s.turn,2);
+console.log('PASS classic-script load order, real worker handler, reuse, request IDs and legal joint actions (VM; not a browser benchmark).');

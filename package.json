@@ -1,0 +1,19 @@
+{
+  "name": "carcassonne-lite",
+  "version": "0.7.1",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node tests/rules.test.cjs && node tests/assets.test.cjs && node tests/network.test.cjs && node tests/transport.test.cjs && node tests/ai.test.cjs && node tests/engine.test.cjs && node tests/runtime.test.cjs && node tests/session.test.cjs && node tests/pages-build.test.cjs && node tests/i18n.test.cjs",
+    "build": "node scripts/build.cjs",
+    "i18n": "node scripts/build.cjs --i18n",
+    "version": "node scripts/build.cjs --i18n && git add js/version.js js/i18n-data.js"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rulakas/CarcassonneLite.git"
+  }
+}

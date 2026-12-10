@@ -1,0 +1,12 @@
+changelog:
+  categories:
+    - title: New features
+      labels: [feature, enhancement]
+    - title: Multiplayer
+      labels: [network]
+    - title: Fixes
+      labels: [bug]
+    - title: Documentation and maintenance
+      labels: [docs, maintenance]
+    - title: Other changes
+      labels: ['*']

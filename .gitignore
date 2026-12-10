@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.cc-stage-*/
+dist.old-*/
+npm-debug.log*
+.DS_Store
+Thumbs.db

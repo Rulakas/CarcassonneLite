@@ -1,0 +1,124 @@
+name: Release and Pages
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name == 'push' || github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Validate version
+        id: version
+        shell: bash
+        run: |
+          version=$(node -p "require('./package.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test "$GITHUB_REF_NAME" = "$tag"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      - name: Package offline game
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          mkdir -p release/package/CarcassonneLite
+          cp -a dist/. release/package/CarcassonneLite/
+          cd release/package
+          zip -qr "../CarcassonneLite-${{ steps.version.outputs.tag }}.zip" CarcassonneLite
+          cd ..
+          sha256sum "CarcassonneLite-${{ steps.version.outputs.tag }}.zip" > SHA256SUMS.txt
+      - name: Upload offline ZIP
+        if: github.ref_type == 'tag'
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-release
+          path: |
+            release/CarcassonneLite-*.zip
+            release/SHA256SUMS.txt
+          if-no-files-found: error
+      - name: Upload Pages site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: offline-release
+          path: release
+      - name: Publish new release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.build.outputs.tag }}
+        shell: bash
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already exists; not replacing published assets."
+            exit 1
+          fi
+          gh release create "$TAG" release/*.zip release/SHA256SUMS.txt \
+            --verify-tag --title "Carcassonne Lite $TAG" --generate-notes
+
+  deploy:
+    if: always() && needs.build.result == 'success' && (needs.release.result == 'success' || (github.event_name == 'workflow_dispatch' && needs.release.result == 'skipped'))
+    needs: [build, release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Reject stale stable deployments
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.build.outputs.tag }}
+        shell: bash
+        run: |
+          tags=$(gh release list --limit 100 --json tagName,isDraft,isPrerelease --jq '.[] | select(.isDraft == false and .isPrerelease == false) | .tagName')
+          latest=$(printf '%s\\n' "$tags" | grep -E '^v[0-9]+\\.[0-9]+\\.[0-9]+$' | sort -V | tail -1 || true)
+          if [[ -n "$latest" && "$(printf '%s\n%s\n' "$latest" "$TAG" | sort -V | tail -1)" != "$TAG" ]]; then
+            echo "Refusing to deploy a version older than $latest"
+            exit 1
+          fi
+      - uses: actions/configure-pages@v5
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

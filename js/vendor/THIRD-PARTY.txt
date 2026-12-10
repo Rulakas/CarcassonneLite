@@ -1,8 +1,12 @@
+Pinned browser distributions: PeerJS 1.5.5, MQTT.js 5.10.4.
+Copied byte-for-byte from the supplied v0.7.0 release. GoEasy is not distributed.
+The following original preparation inventory is retained for attribution; not every listed package is included in the two browser bundles.
+
 Third-party npm packages used when preparing this distribution.
 See copied notices and the original package distributions.
 
 @babel/runtime@7.29.17 | MIT
-@esbuild/darwin-arm64@0.25.0 | MIT
+@esbuild/win32-x64@0.25.0 | MIT
 @msgpack/msgpack@2.8.0 | ISC
 @types/node@26.6.11 | MIT
 @types/readable-stream@4.0.25 | MIT
@@ -21,7 +25,6 @@ event-target-shim@5.0.1 | MIT
 eventemitter3@4.0.7 | MIT
 events@3.3.0 | MIT
 fast-unique-numbers@8.0.13 | MIT
-goeasy-lite@2.13.24 | see upstream terms
 help-me@5.0.0 | MIT
 ieee754@1.2.1 | BSD-3-Clause
 inherits@2.0.4 | ISC
@@ -51,4 +54,4 @@ webrtc-adapter@9.0.6 | BSD-3-Clause
 worker-timers@7.1.8 | MIT
 worker-timers-broker@6.1.8 | MIT
 worker-timers-worker@7.0.71 | MIT
-ws@8.23.1 | MIT
+ws@8.23.2 | MIT

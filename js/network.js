@@ -1,13 +1,7 @@
 // Protocol 4: host authority, capability invitation, per-room reconnect identity.
 (()=>{
   const PROTOCOL=4,MAX_BYTES=512*1024,MAX_INCOMING=8192,MAX_CONNECTIONS=12;
-  const CDN='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
-  let loading;
-  function loadPeer(){
-    if(globalThis.Peer)return Promise.resolve(globalThis.Peer);
-    const script=src=>new Promise((resolve,reject)=>{const s=document.createElement('script');let done=false;const finish=(err)=>{if(done)return;done=true;clearTimeout(timer);if(err){s.remove();reject(err);}else resolve(globalThis.Peer);};const timer=setTimeout(()=>finish(Error('PeerJS 加载超时')),8000);s.src=src;s.onload=()=>finish(globalThis.Peer?null:Error('PeerJS 未加载'));s.onerror=()=>finish(Error('无法加载 PeerJS'));document.head.append(s);});
-    if(!loading)loading=script('js/vendor/peerjs.min.js').catch(()=>script(CDN)).catch(e=>{loading=null;throw e;});return loading;
-  }
+  function loadPeer(){return globalThis.Peer?Promise.resolve(globalThis.Peer):CC.sdk.load('peerjs');}
   const token=(bytes=16)=>Array.from(globalThis.crypto.getRandomValues(new Uint8Array(bytes)),x=>x.toString(16).padStart(2,'0')).join('');
   const hex=(s,n=32)=>typeof s==='string'&&s.length===n&&/^[a-f0-9]+$/.test(s);
   const name=s=>String(s||'玩家').trim().slice(0,40)||'玩家';

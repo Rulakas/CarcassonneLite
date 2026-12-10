@@ -1,0 +1,10 @@
+{
+  "peerjs.min.js": {
+    "version": "1.5.5",
+    "sha256": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168"
+  },
+  "mqtt.min.js": {
+    "version": "5.10.4",
+    "sha256": "0d5d035815d2a462e6edf0f86ab91f7a5d563a36b40e9760e4ee452618f7c45e"
+  }
+}

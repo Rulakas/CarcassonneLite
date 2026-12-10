@@ -1,0 +1,46 @@
+{
+  "id": "demo-caps",
+  "rules": "standard",
+  "tiles": [
+    {
+      "id": "demo-cap",
+      "count": 2,
+      "edges": "CFFF",
+      "features": [
+        {
+          "type": "city",
+          "ports": [
+            0
+          ],
+          "shields": 0,
+          "at": [
+            50,
+            12
+          ]
+        },
+        {
+          "type": "field",
+          "ports": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "cities": [
+            0
+          ],
+          "at": [
+            50,
+            62
+          ]
+        }
+      ],
+      "art": {
+        "path": "assets/tiles/Carcassonne_0r1c_R0.svg",
+        "rotation": 0
+      }
+    }
+  ]
+}

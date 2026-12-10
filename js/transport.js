@@ -8,7 +8,7 @@
  const pack=o=>b64(enc.encode(JSON.stringify(o))),unpack=s=>JSON.parse(dec.decode(un64(s)));
  const str=(x,max=512)=>{if(typeof x!=='string'||x.length>max)throw Error('无效联机配置');return x;};
  const clean=(x,max=512)=>str(x??'',max).trim();
- const method=n=>n?.method||'emqx';
+ const method=n=>n?.method||'peerjs';
  const labels={emqx:'EMQX Serverless',goeasy:'GoEasy',peerjs:'PeerJS',lan:'局域网手动直连',custom:'自定义'};
  function normalize(raw={},required=true){
    const m=method(raw);if(!Object.hasOwn(labels,m))throw Error('未知联机方式');
@@ -47,9 +47,6 @@
    on(k,f){if(!this.events.has(k))this.events.set(k,new Set());this.events.get(k).add(f);return this;}
    emit(k,...a){for(const f of this.events.get(k)||[])f(...a);}
  }
- const loads=new Map();
- function load(globalName,urls){if(globalThis[globalName])return Promise.resolve(globalThis[globalName]);
-   if(!loads.has(globalName)){const attempt=async()=>{for(const src of urls){try{await new Promise((resolve,reject)=>{const s=document.createElement('script');const t=setTimeout(()=>{s.remove();reject(Error('加载超时'));},8000);s.src=src;s.onload=()=>{clearTimeout(t);globalThis[globalName]?resolve():reject(Error('SDK 未加载'));};s.onerror=()=>{clearTimeout(t);s.remove();reject(Error('SDK 下载失败'));};document.head.append(s);});return globalThis[globalName];}catch{}}throw Error('无法加载 '+globalName+'，请安装本地 SDK 或检查 CDN');};loads.set(globalName,attempt().catch(e=>{loads.delete(globalName);throw e;}));}return loads.get(globalName);}
  async function hmac(secret,parts){const k=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);return b64(await crypto.subtle.sign('HMAC',k,enc.encode(JSON.stringify(parts))));}
  async function verify(secret,parts,mac){try{const k=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['verify']);return crypto.subtle.verify('HMAC',k,un64(mac),enc.encode(JSON.stringify(parts)));}catch{return false;}}
  async function keypair(){const k=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);return {privateKey:k.privateKey,pub:b64(await crypto.subtle.exportKey('raw',k.publicKey))};}
@@ -128,8 +125,8 @@
  async function create(ctx,loadPeer){
    if(!globalThis.crypto?.subtle)throw Error('联机需要 HTTPS、localhost 或支持安全上下文的本地文件页面。');const n=normalize(ctx.network);ctx={...ctx,network:n};
    if(n.method==='peerjs'){const Peer=await loadPeer();return ctx.host?new Peer('cc-lite4-'+ctx.roomId,CC.roomProtocol.options(n)):new Peer(CC.roomProtocol.options(n));}
-   if(n.method==='emqx'){const sdk=await load('mqtt',['js/vendor/mqtt.min.js','https://cdn.jsdelivr.net/npm/mqtt@5.10.4/dist/mqtt.min.js','https://unpkg.com/mqtt@5.10.4/dist/mqtt.min.js']);return new RelayPeer(ctx,address=>new MQTTBus(sdk,n,address));}
-   if(n.method==='goeasy'){const sdk=await load('GoEasy',['js/vendor/goeasy-lite.min.js','https://cdn.jsdelivr.net/npm/goeasy-lite@2.13.24','https://cdn.goeasy.io/goeasy-2.13.24.min.js']);return new RelayPeer(ctx,address=>new GoBus(sdk,n,address));}
+   if(n.method==='emqx'){const sdk=await CC.sdk.load('mqtt');return new RelayPeer(ctx,address=>new MQTTBus(sdk,n,address));}
+   if(n.method==='goeasy'){const sdk=await CC.sdk.load('goeasy');return new RelayPeer(ctx,address=>new GoBus(sdk,n,address));}
    if(n.method==='lan')return new CC.ManualPeer(ctx);
    return await providers.get(n.adapter)(ctx);
  }

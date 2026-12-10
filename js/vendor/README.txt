@@ -1,0 +1,1 @@
+PeerJS and MQTT.js are pinned, checked-in browser bundles; see manifest.json and THIRD-PARTY.txt. GoEasy is optional and loaded from its official CDN only when requested. No npm installation is needed. To update SDKs, review upstream license/security, replace browser bundles and notices, update manifest and test.

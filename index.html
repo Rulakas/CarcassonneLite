@@ -3,42 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>卡卡颂lite</title>
+<title>小小卡卡颂 · Carcassonne Lite</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <noscript>请启用 JavaScript。</noscript>
+<header id="siteHeader" class="site-header">
+  <img id="siteLogo" src="assets/logo.svg" alt="Carcassonne Lite" width="132" height="94">
+  <div><h1>小小卡卡颂</h1><label for="language">语言 / Language</label> <select id="language"><option value="zh">中文</option><option value="en">English</option></select></div>
+</header>
 <section id="setup">
-  <fieldset><legend>新游戏</legend>
+  <fieldset id="resumePanel" hidden><legend>继续游戏</legend><div class="toolbar"><button id="resume" hidden>继续本地存档</button><button id="rejoin" hidden>重新连接</button><button id="recoverHost" hidden>恢复房主房间</button></div></fieldset>
+  <fieldset id="quickPanel"><legend>新游戏</legend>
+    <div class="toolbar"><button id="quickAI">人机对战</button><button id="quickLocal">本地多人</button><button id="quickOnline">好友联机</button><button id="openTutorial">新手教学</button></div>
+    <p class="small">2–5 人游戏；本地对局无需联网。<span id="defaultGameNote"></span></p>
+    <div id="localPanel" hidden><label for="quickLocalCount">玩家人数</label> <select id="quickLocalCount"><option>2</option><option>3</option><option>4</option><option>5</option></select> <button id="startLocal">开始游戏</button></div>
+  </fieldset>
+  <fieldset id="onlinePanel" hidden><legend>好友联机</legend>
+    <div class="form-grid"><label for="nickname">昵称</label><input id="nickname" maxlength="40" value="玩家 1" autocomplete="nickname"></div>
+    <div id="createOnline"><div class="form-grid"><label for="friendCount">邀请好友人数</label><select id="friendCount"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    <div class="toolbar"><button id="createQuickRoom">创建房间</button><button id="advancedNetwork">高级联机设置</button></div></div>
+    <div id="joinOnline"><div class="form-grid"><label for="code">邀请链接 / 代码</label><input id="code" maxlength="32768" autocomplete="off" spellcheck="false" placeholder="粘贴邀请链接或代码"></div><div class="toolbar"><button id="join">加入房间</button></div></div>
+    <p id="inviteReady" hidden>已读取好友的邀请，确认昵称即可加入。</p>
+    <p class="small">默认 P2P。请仅将邀请发送给可信好友；房主应保持页面运行。</p>
+    <button id="cancelOnline">返回</button>
+  </fieldset>
+  <details id="customPanel"><summary>自定义对局</summary><fieldset>
     <div class="form-grid">
-      <label for="nickname">昵称</label><input id="nickname" maxlength="40" value="玩家 1" autocomplete="nickname">
       <label for="localCount">本地玩家</label><select id="localCount"></select>
       <label for="remoteCount">远程玩家</label><select id="remoteCount"></select>
       <label for="botCount">电脑玩家</label><select id="botCount"></select>
       <span>扩展</span><label><input type="checkbox" id="river" checked> 河流 I（12 块）</label>
-    </div>
-    <p id="modeInfo"></p><button id="newGame">开始游戏</button>
-  </fieldset>
-  <fieldset><legend>加入游戏</legend>
-    <div class="form-grid"><label for="code">邀请链接 / 代码</label><input id="code" maxlength="32768" autocomplete="off" spellcheck="false" placeholder="粘贴邀请链接或代码"></div>
-    <div class="toolbar"><button id="join">加入房间</button><button id="rejoin" hidden>重新连接</button><button id="recoverHost" hidden>恢复房主房间</button></div>
-    <p class="small">本地无需联网；默认联机使用 EMQX Serverless；可在设置中切换。房主应保持页面在前台。邀请代码仅分享给可信朋友。</p>
-  </fieldset>
-  <fieldset><legend>其他</legend><div class="toolbar">
-    <button id="openTutorial">新手教学</button><button id="resume">继续本地存档</button>
-    <button id="importScenario">导入公开残局</button><input id="scenarioFile" type="file" accept=".json,application/json" hidden>
-    <button id="openSettings">设置</button></div>
-  </fieldset>
+    </div><p id="modeInfo"></p><button id="newGame">开始游戏</button>
+  </fieldset></details>
+  <div id="setupTools" class="toolbar"><button id="openSettings">设置</button><button id="importScenario">导入公开残局</button><input id="scenarioFile" type="file" accept=".json,application/json" hidden></div>
 </section>
 <section id="lobby" hidden><fieldset><legend>联机房间</legend>
-  <p id="roominfo"></p><div class="toolbar"><button id="copyRoom">复制邀请链接</button><button id="copyCode">复制邀请代码</button><button id="startRoom">开始游戏</button><button id="leaveRoom">退出房间</button></div>
+  <p id="roominfo"></p><div class="toolbar"><button id="copyRoom">复制邀请链接</button><button id="copyCode">复制邀请代码</button><button id="startRoom">开始游戏</button><button id="retryRoom" hidden>重试连接</button><button id="leaveRoom">退出房间</button></div>
   <ul id="members"></ul><fieldset id="manualPanel" hidden><legend>局域网手动连接</legend><p id="manualHelp" class="small"></p><div class="toolbar"><button id="manualCopy">复制当前连接码</button><button id="manualPaste">粘贴对方连接码</button></div></fieldset>
 </fieldset></section>
 <section id="tutorialMenu" hidden><fieldset><legend>新手教学</legend><p>选择任意课程，使用真实规则练习。教学不覆盖本地存档。</p><div id="courses"></div><button id="closeTutorial">返回主菜单</button></fieldset></section>
 <section id="settings" hidden><fieldset><legend>设置</legend>
-  <details open><summary>棋盘与显示</summary><div class="form-grid"><label for="defaultZoom">默认地块尺寸</label><input id="defaultZoom" type="number" min="24" max="170" value="68"><span>视角</span><label><input id="autoCenter" type="checkbox"> 每次落子自动定位</label></div></details>
-  <details open><summary>网络与联机</summary>
-    <div class="form-grid network-grid"><label for="networkMethod">联机方式</label><select id="networkMethod"><option value="emqx">EMQX Serverless（默认）</option><option value="goeasy">GoEasy</option><option value="peerjs">PeerJS</option><option value="lan">局域网手动直连</option><option value="custom">其他自定义方案</option></select></div>
+  <details><summary>玩家与对局</summary><div class="form-grid"><label for="defaultNickname">默认昵称</label><input id="defaultNickname" maxlength="40" autocomplete="nickname"><span>扩展</span><label><input id="defaultRiver" type="checkbox" checked> 河流 I（12 块）</label></div></details>
+  <details><summary>棋盘与显示</summary><div class="form-grid"><label for="defaultZoom">默认地块尺寸</label><input id="defaultZoom" type="number" min="24" max="170" value="68"><span>视角</span><label><input id="autoCenter" type="checkbox"> 每次落子自动定位</label></div></details>
+  <details id="networkDetails"><summary>网络与联机</summary>
+    <div class="form-grid network-grid"><label for="networkMethod">联机方式</label><select id="networkMethod"><option value="peerjs">P2P / PeerJS（默认）</option><option value="emqx">EMQX Serverless</option><option value="goeasy">GoEasy</option><option value="lan">局域网手动直连</option><option value="custom">其他自定义方案</option></select></div>
     <div id="emqxSettings"><p class="small">在 <a href="https://www.emqx.com/zh/cloud/serverless-mqtt" target="_blank" rel="noopener noreferrer">EMQX Cloud</a> 创建自己的 Serverless 实例并配置客户端认证。无需自建服务器；只使用客户端账号，不使用管理密钥。</p>
     <div class="form-grid network-grid"><label for="emqxUrl">WSS 地址</label><input id="emqxUrl" placeholder="wss://实例地址:8084/mqtt"><label for="emqxUser">用户名</label><input id="emqxUser" autocomplete="off"><label for="emqxPass">密码</label><input id="emqxPass" type="password" autocomplete="off"></div></div>
     <div id="goeasySettings" hidden><p class="small">在 <a href="https://www.goeasy.io/" target="_blank" rel="noopener noreferrer">GoEasy</a> 创建应用，使用 PubSub Common Key。</p><div class="form-grid network-grid"><label for="goeasyHost">节点</label><select id="goeasyHost"><option value="hangzhou.goeasy.io">杭州</option><option value="singapore.goeasy.io">新加坡</option></select><label for="goeasyKey">Common Key</label><input id="goeasyKey" type="password" autocomplete="off"></div></div>
@@ -47,7 +56,7 @@
     <div id="customSettings" hidden><div class="form-grid network-grid"><label for="customAdapter">适配器 ID</label><input id="customAdapter" placeholder="my-server"><label for="customParams">连接配置 JSON</label><input id="customParams" value="{}"></div><p class="small">须先安装对应适配器。接口详见 docs/TRANSPORT.md。</p></div>
     <p class="small">邀请链接和代码包含当前房间及连接配置（可能含客户端凭证）。只发给可信好友，不得公开发布。凭证保存在本机设置与相关恢复记录中；请勿使用管理凭证。</p>
   </details>
-  <details><summary>关于与许可</summary><p>卡卡颂lite · v0.7.0 · 非官方项目</p><p>程序：<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>（署名：Rulakas）</p><p>美术素材：<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>（署名：Mliu92、Rulakas）。地块原始 SVG 未修改；米宝为用户提供轮廓的近似重绘。</p><p><a href="https://commons.wikimedia.org/wiki/Category:SVG_Carcassonne_tiles" target="_blank" rel="noopener noreferrer">原始地块来源</a> · <a href="assets/commons-manifest.json">逐项来源清单</a> · <a href="assets/meeples/README.txt">米宝说明</a></p><p>第三方依赖：<a href="https://github.com/peers/peerjs/blob/v1.5.5/LICENSE" target="_blank" rel="noopener noreferrer">PeerJS 1.5.5（MIT）</a>，、MQTT.js（MIT）、GoEasy SDK（依服务条款使用），仅联机加载。AI 策略 lite0.5。</p></details>
+  <details><summary>关于与许可</summary><p>小小卡卡颂 · <span id="appVersion"></span> · 非官方项目</p><p>程序：<a href="LICENSE">MIT</a>（署名：Rulakas）</p><p>美术素材：<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>（署名：Mliu92、Rulakas）。地块原始 SVG 未修改；米宝为用户提供轮廓的近似重绘。</p><p><a href="https://commons.wikimedia.org/wiki/Category:SVG_Carcassonne_tiles" target="_blank" rel="noopener noreferrer">原始地块来源</a> · <a href="assets/commons-manifest.json">逐项来源清单</a> · <a href="assets/meeples/README.txt">米宝说明</a></p><p>第三方依赖：<a href="https://github.com/peers/peerjs/blob/v1.5.5/LICENSE" target="_blank" rel="noopener noreferrer">PeerJS 1.5.5（MIT）</a>、MQTT.js（MIT）、GoEasy SDK（依服务条款使用），仅联机加载。AI 策略 lite0.5。</p></details>
   <div class="toolbar"><button id="saveSettings">保存设置</button><button id="closeSettings">返回主菜单</button></div>
 </fieldset></section>
 <p id="status" role="status" aria-live="polite"></p>
@@ -55,8 +64,7 @@
   <div class="toolbar"><button id="exitGame">返回主菜单</button>
   <label>地块尺寸 <input type="range" id="zoom" min="4" max="170" value="68"></label>
   <button id="center">定位最新地块</button><button id="fit">适应棋盘</button>
-  <button id="exportScenario">导出公开局面</button>
-  <button id="analyzeScenario">AI 分析当前回合</button></div>
+  </div>
   <div id="botControls" class="toolbar" hidden><button id="pauseBots">暂停</button><button id="stepBot">单步</button><label>回合间隔 <select id="botSpeed"><option value="0">无</option><option value="100" selected>0.1 秒</option><option value="500">0.5 秒</option><option value="1000">1 秒</option><option value="2000">2 秒</option></select></label><button id="retryBot" hidden>重试电脑回合</button></div>
   <fieldset id="lessonPanel" hidden><legend id="lessonTitle">教学</legend><p id="lessonText"></p><p id="lessonHint" hidden></p><div class="toolbar"><button id="lessonPrev">上一步</button><button id="showHint">显示提示</button><button id="lessonRetry">重试</button><button id="lessonNext">下一步</button></div></fieldset>
   <table id="scores"><thead><tr><th>玩家</th><th>分数</th><th>剩余米宝</th><th>状态</th></tr></thead><tbody></tbody></table>
@@ -77,7 +85,7 @@
         <button id="skip">不放米宝，结束回合</button>
       </fieldset>
     </aside>
-    <div class="side-details"><details><summary>游戏记录</summary><ol id="log"></ol></details>
+    <div class="side-details"><details><summary>更多工具</summary><div class="toolbar"><button id="exportScenario">导出公开局面</button><button id="analyzeScenario">AI 分析当前回合</button></div></details><details><summary>游戏记录</summary><ol id="log"></ol></details>
       <details><summary>简明规则</summary>
         <p>每回合抽取地块，旋转并与相邻边匹配；只能在本回合新地块上放一个米宝，且相连的整片同类地形不得已有米宝。</p>
         <p>完成道路每块 1 分；完成城市每块及每盾牌 2 分；修道院四周八格齐全 9 分。多数米宝玩家得分，并列者各得全分。结算后米宝收回。</p>
@@ -89,7 +97,7 @@
     </div>
   </div>
 </section>
-<footer class="credits">CC BY 3.0（署名：Rulakas）；美术素材CC BY-SA 4.0（署名：Mliu92、Rulakas）</footer>
+<footer class="credits">程序 MIT（Rulakas）；美术素材 CC BY-SA 4.0（Mliu92、Rulakas）</footer>
 <script src="js/tiles.js"></script>
 <script src="js/assets.js"></script>
 <script src="js/extensions.js"></script>
@@ -111,6 +119,7 @@
 <script src="js/ai-search.js"></script>
 <script src="js/scenario.js"></script>
 <script src="js/ai-worker-client.js"></script>
+<script src="js/sdk.js"></script>
 <script src="js/transport.js"></script>
 <script src="js/transport-lan.js"></script>
 <script src="js/network.js"></script>
@@ -120,6 +129,9 @@
 <script src="js/tutorial.js"></script>
 <script src="js/tutorials/base.js"></script>
 <script src="js/board-view.js"></script>
+<script src="js/version.js"></script>
+<script src="js/i18n-data.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
