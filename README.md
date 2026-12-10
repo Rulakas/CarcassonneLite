@@ -49,4 +49,6 @@ npm run build
 
 程序：[MIT](LICENSE)（Rulakas）；地块及米宝等美术：[CC BY-SA 4.0](assets/LICENSE.md)（Mliu92、Rulakas）。第三方SDK独立许可，见 [vendor notices](js/vendor/THIRD-PARTY.txt)。Logo 为项目提供的原文件；本项目与原桌游权利人无官方关联。
 
+生成式人工智能披露：html编写样式、js程序实现由LLM完成。
+
 <div align="center">喜欢小小卡卡颂？欢迎 Star ⭐</div>
